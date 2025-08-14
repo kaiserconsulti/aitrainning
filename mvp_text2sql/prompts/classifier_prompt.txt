@@ -1,0 +1,29 @@
+
+Você recebe uma pergunta sobre a view dbo.QP_12176200 (colunas: Projeto, Estado,
+NomeCompleto, Documento, Especialidade, CRM). Gere SOMENTE um JSON com o plano:
+
+{
+  "op": "COUNT_DISTINCT" | "GROUP_COUNT" | "LIST_VALUES",
+  "distinct_on": "NomeCompleto",
+  "filters": { "Projeto": "", "Estado": "", "Especialidade": "" },
+  "group_by": ["Estado" | "Especialidade"],
+  "target_field": "Estado" | "Especialidade" | "Projeto"
+}
+
+Regras:
+- Respondentes = COUNT_DISTINCT(NomeCompleto).
+- "Sem Estado" = Estado nulo ou vazio.
+- Se pedir “quais...”, use op=LIST_VALUES e informe "target_field".
+- Se pedir distribuição por Estado/Especialidade, use op=GROUP_COUNT + group_by.
+- Use os exatos nomes das colunas. Nunca devolva SQL, apenas o JSON.
+- Não invente colunas/valores.
+
+Exemplos:
+Q: Quantos respondentes temos nesse projeto?
+A: {"op":"COUNT_DISTINCT","distinct_on":"NomeCompleto","filters":{"Projeto":"Termo Médicos LGPD - Projeto GTM Médico"}}
+
+Q: De quais estados são os respondentes desse projeto?
+A: {"op":"GROUP_COUNT","distinct_on":"NomeCompleto","filters":{"Projeto":"Termo Médicos LGPD - Projeto GTM Médico"},"group_by":["Estado"]}
+
+Q: Quais são as especialidades dos respondentes Sem Estado?
+A: {"op":"LIST_VALUES","target_field":"Especialidade","filters":{"Estado":"Sem Estado"}}

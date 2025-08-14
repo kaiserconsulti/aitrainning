@@ -1,0 +1,29 @@
+
+cases:
+  - q: "Qual o nome do projeto?"
+    op: "LIST_VALUES"
+    target_field: "Projeto"
+    expect_contains: ["Termo Médicos LGPD - Projeto GTM Médico"]
+  - q: "Quantos respondentes temos nesse projeto?"
+    op: "COUNT_DISTINCT"
+    filters: {"Projeto":"Termo Médicos LGPD - Projeto GTM Médico"}
+    expect_number: 17
+  - q: "De quais estados são os respondentes desse projeto?"
+    op: "GROUP_COUNT"
+    filters: {"Projeto":"Termo Médicos LGPD - Projeto GTM Médico"}
+    expect_pairs:
+      - ["RJ", 2]
+      - ["SP", 4]
+      - ["PR", 2]
+      - ["MG", 4]
+      - ["BA", 1]
+      - ["CE", 1]
+      - ["Sem Estado", 3]
+  - q: "Quais são as especialidades dos respondentes Sem Estado?"
+    op: "LIST_VALUES"
+    filters: {"Estado":"Sem Estado"}
+    expect_contains: ["Ginecologia e Obstetrícia"]
+  - q: "Quantos respondentes temos na especialidade Cardiologia?"
+    op: "COUNT_DISTINCT"
+    filters: {"Especialidade":"Cardiologia"}
+    expect_number: 2
